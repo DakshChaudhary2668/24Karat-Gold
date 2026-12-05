@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
-import {address, directions, email, official, phone, services, tel} from "./content";
+import {address, directions, email, official, phone, services, tel, whatsapp} from "./content";
 import {Icon} from "./icons";
 import s from "./home.module.scss";
 
@@ -109,25 +109,52 @@ export function Enquiry() {
     window.addEventListener("select-service", select);
     return () => window.removeEventListener("select-service", select);
   }, []);
-  const [draft,setDraft] = useState("");
-  return <form className={s.form} action="#enquiry" onChange={()=>setDraft("")} onSubmit={e=>{
+  const [draft, setDraft] = useState("");
+  const [draftChannel, setDraftChannel] = useState("email");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  return <form className={s.form} action="#enquiry" onChange={event => {
+    setDraft("");
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) return;
+    if (field.name) setErrors(current => ({...current, [field.name]: ""}));
+  }} onInvalid={event => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) return;
+    const messages: Record<string, string> = {
+      name: "Enter your name.",
+      phone: "Enter a 10-digit Indian mobile number.",
+      service: "Choose the service you want to discuss.",
+      consent: "Confirm that the team may contact you about this request.",
+    };
+    setErrors(current => ({...current, [field.name]: messages[field.name] || field.validationMessage}));
+  }} onSubmit={e=>{
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const nameField = e.currentTarget.elements.namedItem("name") as HTMLInputElement;
     if (!nameField.value.trim()) {nameField.setCustomValidity("Enter your name."); nameField.reportValidity(); return;}
     const body = ["Please call me about " + data.get("service") + ".", "", "Name: " + nameField.value.trim(), "Phone: " + data.get("phone"), "Preferred office: " + (data.get("branch") || "No preference"), "I agree to be contacted about this enquiry."].join("\n");
-    const url = "mailto:"+email+"?subject="+encodeURIComponent("Callback request — "+data.get("service"))+"&body="+encodeURIComponent(body);
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const channel = submitter?.value === "email" ? "email" : "WhatsApp";
+    const url = channel === "email"
+      ? "mailto:" + email + "?subject=" + encodeURIComponent("Callback request — " + data.get("service")) + "&body=" + encodeURIComponent(body)
+      : whatsapp + "?text=" + encodeURIComponent(body);
     setDraft(url);
-    window.location.href=url;
+    setDraftChannel(channel);
+    if (channel === "email") window.location.href = url;
+    else window.open(url, "_blank", "noopener,noreferrer");
   }}>
-    <div className={s.fieldPair}><label>Your name<input autoComplete="name" name="name" required maxLength={100} placeholder="Full name" onInput={e=>e.currentTarget.setCustomValidity("")}/></label>
-      <label>Phone number<input autoComplete="tel" type="tel" name="phone" required pattern="(\+91[ ]?)?[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number, optionally starting with +91." placeholder="10-digit mobile number"/></label></div>
-    <div className={s.fieldPair}><label>Service<select name="service" required value={service} onChange={e=>setService(e.target.value)}><option disabled value="">Select a service</option>{services.map(x=><option key={x.id}>{x.name}</option>)}</select></label>
+    <div className={s.fieldPair}><label>Your name<input autoComplete="name" name="name" aria-invalid={!!errors.name} aria-describedby="name-error" required maxLength={100} placeholder="Full name" onInput={e=>e.currentTarget.setCustomValidity("")}/><span className={s.fieldError} id="name-error">{errors.name}</span></label>
+      <label>Phone number<input autoComplete="tel" type="tel" name="phone" aria-invalid={!!errors.phone} aria-describedby="phone-error" required pattern="(\+91[ ]?)?[6-9][0-9]{9}" title="Enter a 10-digit Indian mobile number, optionally starting with +91." placeholder="10-digit mobile number"/><span className={s.fieldError} id="phone-error">{errors.phone}</span></label></div>
+    <div className={s.fieldPair}><label>Service<select name="service" aria-invalid={!!errors.service} aria-describedby="service-error" required value={service} onChange={e=>setService(e.target.value)}><option disabled value="">Select a service</option>{services.map(x=><option key={x.id}>{x.name}</option>)}</select><span className={s.fieldError} id="service-error">{errors.service}</span></label>
       <label>Branch preference <span>(optional)</span><select name="branch" defaultValue=""><option value="">No preference</option><option>Habsiguda, Hyderabad</option></select></label></div>
-    <label className={s.consent}><input type="checkbox" required name="consent"/>I agree to be contacted by 24 Karats Gold about this enquiry.</label>
-    <p className={s.formNote}>Your email app will open with your request. Send the email there to request a callback.</p>
-    <button className={s.goldButton} disabled={!ready} type="submit">Request a Callback <Icon name="upRight"/></button>
-    <p role="status">{draft && <>Your draft is ready. If your email app didn’t open, <a href={draft}>open the draft</a> or <a href={tel}>call {phone}</a>.</>}</p>
+    <label className={s.consent}><input type="checkbox" required name="consent" aria-invalid={!!errors.consent} aria-describedby="consent-error"/>I agree to be contacted by 24 Karats Gold about this enquiry.</label>
+    <p className={s.fieldError} id="consent-error">{errors.consent}</p>
+    <p className={s.formNote}>WhatsApp will open with your request. Review and send it to ask the team for a callback.</p>
+    <div className={s.requestActions}>
+      <button className={s.goldButton} disabled={!ready} type="submit" name="channel" value="whatsapp">Request a Callback <Icon name="upRight"/></button>
+      <button className={s.textLink} disabled={!ready} type="submit" name="channel" value="email">Use email instead <Icon name="arrow"/></button>
+    </div>
+    <p role="status">{draft && <>Your request is ready in {draftChannel}. If it didn’t open, <a href={draft} target={draftChannel === "WhatsApp" ? "_blank" : undefined} rel="noopener noreferrer">open the draft</a> or <a href={tel}>call {phone}</a>.</>}</p>
     <noscript>Please email <a href={'mailto:'+email}>{email}</a> to request a callback.</noscript>
   </form>;
 }

@@ -2,6 +2,7 @@ export const official = "https://www.24karatsgold.com";
 export const email = "info@24karatsgold.com";
 export const phone = "+91 81442 42424";
 export const tel = "tel:+918144242424";
+export const whatsapp = "https://wa.me/918144242424";
 export const address = "H.No. 5-57/6, V V Nagar, Street No. 8, Habsiguda, Hyderabad, Telangana";
 export const directions = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent("24 Karats Gold, " + address);
 export const services = [

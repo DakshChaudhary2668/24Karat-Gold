@@ -286,3 +286,10 @@
   .assessmentImage {aspect-ratio:1.65;max-height:28svh;}
   .assessmentSteps li {padding:19px 0;}
 }
+
+.requestActions {display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.requestActions .textLink {color:var(--light-gold);font-size:13px;}
+.form .fieldError {display:block;font-size:13px;color:#ffbc9f;line-height:1.4;}
+.fieldError:empty {display:none;}
+.form .fieldError:not(:empty) {margin-top:8px;}
+.form [aria-invalid=true] {border-bottom-color:#ffbc9f;}
