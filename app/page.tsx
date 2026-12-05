@@ -1,9 +1,10 @@
 import Image, {getImageProps} from "next/image";
+import {Assessment} from "./assessment";
 import {Header} from "./header";
 import {Motion} from "./motion";
 import {BranchFinder, Enquiry, Films, ServiceLink} from "./interactive";
 import {Icon} from "./icons";
-import {email, faqs, official, phone, services, steps, tel} from "./content";
+import {email, faqs, official, phone, services, tel} from "./content";
 import s from "./home.module.scss";
 
 function Photo({file,alt,sizes}: {file:string;alt:string;sizes:string}) {
@@ -54,7 +55,7 @@ export default function Home() {
         </article>)}</div>
       </section>
 
-      <section id="introduction" className={s.intro}>
+      <section id="introduction" data-chapter className={s.intro}>
         <figure className={s.ornamentStudy}>
           <div className={s.introPhoto} aria-hidden="true">
             <Photo file="campaign" alt="" sizes="(max-width:700px) 100vw, 54vw"/>
@@ -74,14 +75,14 @@ export default function Home() {
       </section>
 
       <section className={s.process} id="process"><div className={s.processHead}><h2>How valuation<br/><em>works.</em></h2><p>Follow the lotus kada from the weighing tray to the offer.</p></div>
-        {[["kada-weight","The lotus kada on a brushed steel weighing pan"],["kada-loupe","A jeweller’s loupe beside the engraved band of the kada"]].map(([image,alt],pair)=>
-          <div className={s.processBody} key={image}><div className={s.processPhotos}><Photo file={image} alt={alt} sizes="(max-width:700px) 90vw, 43vw"/></div>
-            <ol start={pair*2+1}>{steps.slice(pair*2,pair*2+2).map(([title,copy],i)=><li key={title}><span aria-hidden="true">0{pair*2+i+1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
-          </div>)}
+        <Assessment/>
       </section>
 
-      <section className={s.trust}>
-        <h2>Before you<br/><em>decide.</em></h2>
+      <section id="decision" data-chapter className={s.trust}>
+        <div className={s.decisionLead}><h2>From the piece<br/>to the <em>offer.</em></h2>
+          <p>You’ve seen the kada’s weight and material examined. These are the details to review when your own piece is valued.</p>
+          <div className={s.decisionImage}><Photo file="kada-loupe" alt="The engraved kada, ready for a closer assessment" sizes="(max-width:700px) 90vw, 40vw"/></div>
+        </div>
         <div><dl>
           <div><dt>The gold weight</dt><dd>Ask which parts of the piece are included, especially if it has stones or other fittings.</dd></div>
           <div><dt>The rate and purity</dt><dd>Ask which market rate was used and how the assessed gold content affects the offer.</dd></div>
@@ -89,11 +90,11 @@ export default function Home() {
         </dl><a className={s.textLink} href={official+"/faqs"}>Read the company’s valuation FAQs <Icon name="upRight"/></a></div>
       </section>
 
-      <section className={s.filmSection} id="films"><div className={s.filmLead}><h2>Brand <em>films.</em></h2><p>Three short films from the 24 Karats Gold campaign on selling and releasing pledged gold.</p></div><Films/></section>
+      <section className={s.filmSection} id="films"><div data-chapter className={s.filmLead}><h2>Brand <em>films.</em></h2><p>Three short films from the 24 Karats Gold campaign on selling and releasing pledged gold.</p></div><Films/></section>
       <section className={s.branches} id="branches"><div><h2>Find a branch.</h2><p>Meet the team in person. Call ahead to discuss your jewellery and what to bring.</p></div><BranchFinder/></section>
 
       <section className={s.faq} id="questions"><h2>Your questions,<br/><em>answered.</em></h2><div>{faqs.map(([q,a])=><details key={q} name="gold-faq"><summary>{q}<span aria-hidden="true"/></summary><div className={s.answer}><p>{a}</p></div></details>)}</div></section>
-      <section className={s.enquiry} id="enquiry"><div><h2>Discover the value<br/>of <em>your gold.</em></h2><p>Tell us what you’d like to discuss.</p></div><Enquiry/></section>
+      <section className={s.enquiry} id="enquiry"><div data-chapter><div className={s.enquiryImage}><Photo file="campaign" alt="A hand holding the same lotus kada that opened the story" sizes="(max-width:700px) 90vw, 45vw"/></div><h2>Discover the value<br/>of <em>your gold.</em></h2><p>Every piece has its own story. Bring yours to a conversation with the team.</p></div><Enquiry/></section>
     </main>
     <footer className={s.footer}><div className={s.footerMain}><a href="#home" aria-label="24 Karats Gold home"><Image src="/images/brand.webp" alt="24 Karats Gold" width={155} height={52} unoptimized/></a>
       <div><h3>Services</h3>{services.map(x=><a key={x.id} href={'#service-'+x.id}>{x.name}</a>)}</div>

@@ -39,7 +39,7 @@
 .heroRoutes a:hover,.scrollLink:hover {color:var(--light-gold);text-decoration:underline;text-underline-offset:4px;}
 .scrollLink {gap:10px;}
 .intro,.services,.process,.trust,.filmSection,.branches,.faq,.enquiry,.footer {padding-inline:var(--gutter);}
-.intro,.processBody,.trust,.branches,.faq,.enquiry {display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,150px);}
+.intro,.trust,.branches,.faq,.enquiry {display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,150px);}
 .intro,.services,.process,.trust,.filmSection,.branches,.faq,.enquiry {padding-block:clamp(72px,8.3vw,145px);}
 .intro {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;background:#e6dfd2;padding-left:0;padding-block:0;}
 .intro > div {padding-block:clamp(38px,5vw,84px);}
@@ -66,16 +66,10 @@
   .serviceTitle span {border-color:var(--ink);color:var(--ivory);background:var(--ink);}
 }
 .serviceTitle {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;span{flex:none;transition:background-color .25s,color .25s,border-color .25s;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;&:hover{border-color:var(--ink)}}}
-.service p,.processHead p,.processBody p,.sectionHead p {color:#59564e;max-width:44ch;margin-top:12px;}
+.service p,.processHead p,.sectionHead p {color:#59564e;max-width:44ch;margin-top:12px;}
 .process {background:var(--ivory);}
 .processHead,.sectionHead {display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:clamp(36px,4.5vw,72px);}
 .processHead p {max-width:32ch;}
-.processBody {align-items:center;}
-.processPhotos {position:relative;aspect-ratio:1.68;overflow:hidden;img{object-fit:cover;}}
-.processBody + .processBody {margin-top:clamp(35px,4vw,64px);}
-@media(min-width:701px){.processBody + .processBody .processPhotos{grid-column:2;grid-row:1;}.processBody + .processBody ol{grid-row:1;grid-column:1;}}
-.processBody ol {list-style:none;padding:0;margin:0;}
-.processBody li {display:flex;gap:1.4rem;padding:22px 0;border-top:1px solid #c8c2b5;&:last-child{border-bottom:1px solid #c8c2b5}span{font-family:var(--display);font-style:italic;font-size:23px;color:#745922} h3{font-size:clamp(30px,2.5vw,46px)} p{margin-top:9px;}}
 .trust,.enquiry,.footer {background:var(--ink);color:var(--ivory);}
 .trust {align-items:start;em{color:#d9c189;}dl{margin:0 0 22px;}dl > div{padding:18px 0;border-top:1px solid #5b564b;}dt{font-family:var(--display);font-size:30px;line-height:1.1;}dd{margin:8px 0 0;color:#d5cfbf;max-width:48ch;}.textLink{color:var(--light-gold);}}
 .filmSection {display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,2fr);gap:clamp(30px,6vw,95px);background:#e8e2d5;}
@@ -118,7 +112,7 @@
 .footerBase {border-top:1px solid #514e45;padding-top:20px;color:#c6beac;font-size:12px;div{display:flex;gap:24px;}}
 @media(max-width:900px){
   .navbar nav{gap:18px;}
-  .intro,.processBody,.trust,.branches,.faq,.enquiry{gap:5vw;}
+  .intro,.trust,.branches,.faq,.enquiry{gap:5vw;}
   .fieldPair{grid-template-columns:1fr;gap:18px;}
   .filmSection{display:block;}
   .filmLead{margin-bottom:28px;p{max-width:45ch;}}
@@ -143,7 +137,7 @@
   .goldButton{padding:13px 16px;gap:15px;font-size:13px;}
   .branchLink{font-size:13px;gap:7px;}
   .heroFoot{min-height:49px;} .heroRoutes,.scrollLink{font-size:10px;gap:8px;white-space:nowrap;}
-  .intro,.processBody,.trust,.branches,.faq,.enquiry,.serviceGrid {grid-template-columns:1fr;gap:38px;}
+  .intro,.trust,.branches,.faq,.enquiry,.serviceGrid {grid-template-columns:1fr;gap:38px;}
   .intro{padding:0;gap:0;}
   .intro > div{padding:36px var(--gutter) 48px;}
   .introPhoto{aspect-ratio:1.8;min-height:0;} .intro p,.branches > div > p,.enquiry > div > p{margin:20px 0;}
@@ -152,7 +146,6 @@
   .service:nth-child(n) .servicePhoto{aspect-ratio:1.44;}
   .serviceTitle{margin-top:12px;}
   .processHead,.sectionHead{display:block;p,a{margin-top:18px;}}
-  .processBody li{padding:18px 0;}
   .films{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:18px;padding-bottom:15px;scrollbar-color:#817457 transparent;}
   .films figure{flex:0 0 72%;scroll-snap-align:start;}
   .faq summary{font-size:16px;}
@@ -262,4 +255,34 @@
 }
 .visuallyHidden,.studyControls input {
   position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+}
+
+
+.assessment {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,100px);align-items:start;}
+.assessmentFigure {position:sticky;top:calc(var(--header-height) + 28px);}
+.assessmentImage {position:relative;aspect-ratio:1.18;background:var(--ink);overflow:hidden;}
+.assessmentExposure {position:absolute;inset:0;opacity:0;transform:scale(1.035);transition:opacity .45s ease,transform .65s cubic-bezier(.22,.72,.24,1);img{object-fit:cover;}}
+.assessmentExposure[data-active=true] {opacity:1;transform:none;}
+.assessmentFigure figcaption {margin-top:14px;font:500 28px/1.15 var(--display);}
+.illustrationNote {font-size:12px;color:#655e50;margin-top:10px;max-width:45ch;}
+.assessmentSteps {list-style:none;padding:0;margin:0 0 24px;}
+.assessmentSteps li {border-top:1px solid var(--rule);padding:22px 0;}
+.assessmentSteps li:last-child {border-bottom:1px solid var(--rule);}
+.assessmentSteps h3 {font-size:clamp(28px,2.4vw,40px);}
+.assessmentSteps button {width:100%;display:flex;gap:15px;align-items:center;text-align:left;padding:0;font:inherit;line-height:1.1;}
+.assessmentSteps button span {font:italic 23px var(--display);color:var(--deep-gold);}
+.assessmentSteps button svg {margin-left:auto;transition:transform .2s;}
+.assessmentSteps [aria-pressed=true] {color:var(--deep-gold);}
+.assessmentSteps [aria-pressed=true] svg {transform:translateX(3px);}
+.assessmentSteps p {margin:12px 0 0 40px;max-width:45ch;color:#59564e;}
+.decisionLead > p {color:#dfdace;margin:24px 0 30px;max-width:40ch;}
+.decisionImage,.enquiryImage {position:relative;overflow:hidden;img{object-fit:cover;}}
+.decisionImage {aspect-ratio:1.85;max-width:490px;}
+.enquiryImage {aspect-ratio:1.9;max-width:490px;margin-bottom:30px;}
+.enquiryImage img {object-position:68% center;}
+@media(max-width:700px) {
+  .assessment {grid-template-columns:1fr;gap:28px;}
+  .assessmentFigure {position:sticky;top:var(--header-height);z-index:2;background:var(--ivory);padding-block:12px;}
+  .assessmentImage {aspect-ratio:1.65;max-height:28svh;}
+  .assessmentSteps li {padding:19px 0;}
 }
