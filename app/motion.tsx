@@ -48,6 +48,27 @@ export function Motion() {
         y: 0, ease: "none",
         scrollTrigger: {trigger: "#services", start: "top bottom", end: "top 82%", scrub: true},
       });
+      const story = document.querySelector("#introduction")!;
+      gsap.timeline({
+        defaults: {duration: 0.85, ease: "power3.out"},
+        scrollTrigger: {trigger: story, start: "top 88%", once: true},
+      })
+        .fromTo(story.querySelector("figure"), {y: 24}, {y: 0}, 0)
+        .fromTo(story.querySelector(":scope > div"), {y: 18, opacity: 0.8}, {y: 0, opacity: 1}, 0.12);
+
+      const decision = document.querySelector("#decision")!;
+      gsap.timeline({
+        defaults: {duration: 0.85, ease: "power3.out"},
+        scrollTrigger: {trigger: decision, start: "top 85%", once: true},
+      })
+        .fromTo(decision.querySelector("img"), {scale: 1.065}, {scale: 1}, 0)
+        .fromTo(decision.querySelector("dl"), {y: 22, opacity: 0.8}, {y: 0, opacity: 1}, 0.08);
+
+      gsap.fromTo("#enquiry [data-chapter]", {y: 18}, {
+        y: 0, ease: "none",
+        scrollTrigger: {trigger: "#enquiry", start: "top bottom", end: "top 65%", scrub: true},
+      });
+
       return () => {
         document.removeEventListener("click", navigate);
         gsap.ticker.remove(tick);
