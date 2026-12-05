@@ -1,0 +1,13 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.DS_Store
+.impeccable/review/
+.impeccable/
+website-dna-output/
+docs/
+skills/
+.agents/
+.codex/
+*.md
+.env*
