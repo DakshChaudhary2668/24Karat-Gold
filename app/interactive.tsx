@@ -3,6 +3,7 @@ import Image from "next/image";
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {address, directions, email, official, phone, services, tel, whatsapp} from "./content";
 import {Icon} from "./icons";
+import {useEditorialTransition} from "./editorial-motion";
 import s from "./home.module.scss";
 
 export function BranchFinder() {
@@ -20,11 +21,14 @@ const films = [["60s", "1:00"], ["30s-a", "0:30"], ["30s-b", "0:32"]];
 
 export function Films() {
   const player = useRef<HTMLDialogElement>(null);
+  const gallery = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(0);
   const [active, setActive] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
 
   const posterBounds = useRef<DOMRect | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  useEditorialTransition(gallery, selected);
 
   useLayoutEffect(() => {
     const source = posterBounds.current;
@@ -59,16 +63,23 @@ export function Films() {
   }
 
   return <>
-    <div className={s.films}>{films.map(([id, time], i) => <figure key={id}>
-      <div className={s.screen}>
-        <button className={s.poster} type="button" aria-label={`Play campaign film ${i+1}`} onClick={event => play(i, event.currentTarget)}>
-          <Image sizes="(max-width:700px) 66vw, 30vw" src={`/images/film-${id}.jpg`} alt="" width="1080" height="1920"/>
-          <span className={s.play}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="m5 2 10 7-10 7Z" fill="currentColor"/></svg></span>
+    <div ref={gallery} className={s.filmGallery}>
+      <div className={s.featuredFilm}>
+        {films.map(([id], i) => <div key={id} data-frame data-active={selected === i} aria-hidden={selected !== i} className={s.filmExposure}>
+          <Image sizes="(max-width:700px) 80vw, 32vw" src={`/images/film-${id}.jpg`} alt="" fill/>
+        </div>)}
+        <button className={s.featuredPlay} type="button" aria-label={`Play campaign film ${selected + 1}`} onClick={event => play(selected, event.currentTarget)}>
+          <span className={s.filmPlayText}>Play film <Icon name="arrow" size={20}/></span>
         </button>
       </div>
-      <figcaption>Campaign film {String(i+1).padStart(2,"0")} <span>{time}</span></figcaption>
-      <noscript><a href={`/films/film-${id}.mp4`}>Watch film</a></noscript>
-    </figure>)}</div>
+      <div className={s.filmSelector}>
+        <p className={s.filmCount} aria-hidden="true">0{selected + 1}<span>/ 03</span></p>
+        <p className={s.filmCaption}>24 Karats Gold<br/>The campaign collection.</p>
+        <div role="group" aria-label="Choose a campaign film">{films.map(([id,time],i) => <button key={id} type="button" aria-pressed={selected === i} aria-label={`Preview campaign film ${i+1}`} onClick={() => setSelected(i)}><span>Film 0{i+1}</span><small>{time}</small><Icon name="upRight" size={16}/></button>)}</div>
+        <p className={s.filmHint}>Select a film to preview.<br/>Sound begins only when you press play.</p>
+        <noscript>{films.map(([id], i) => <p key={id}><a href={`/films/film-${id}.mp4`}>Watch campaign film {i+1}</a></p>)}</noscript>
+      </div>
+    </div>
     <dialog ref={player} className={s.player} aria-label="Brand film player" data-lenis-prevent
       onClose={() => setActive(null)} onClick={event => { if (event.target === player.current) player.current.close(); }}>
       <div className={s.playerPanel}>
@@ -96,13 +107,13 @@ export function Films() {
   </>;
 }
 
-export function ServiceLink({service, children, className}: {service: string; children: React.ReactNode; className?: string}) {
-  return <a href="#enquiry" className={className} aria-label={"Enquire about "+service} onClick={()=>window.dispatchEvent(new CustomEvent("select-service", {detail: service}))}>{children}</a>;
+export function ServiceLink({service, children, className, href = "#enquiry"}: {service: string; children: React.ReactNode; className?: string; href?: string}) {
+  return <a href={href} className={className} aria-label={"Enquire about "+service} onClick={()=>window.dispatchEvent(new CustomEvent("select-service", {detail: service}))}>{children}</a>;
 }
 
 export function Enquiry() {
   const [ready, setReady] = useState(false);
-  const [service, setService] = useState("");
+  const [service, setService] = useState(services[0].name);
   useEffect(() => {
     setReady(true);
     const select = (event: Event) => {setService((event as CustomEvent<string>).detail); setDraft("");};
