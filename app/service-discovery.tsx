@@ -9,8 +9,8 @@ import s from "./experience.module.scss";
 
 const guidance = [
   {title: "A piece you own.\nA choice you make.", action: "Discuss selling your gold", next: "Explore the valuation", destination: "process"},
-  {title: "Gold pledged.\nPossibilities open.", action: "Discuss your pledged gold", next: "What to bring & ask", destination: "questions"},
-  {title: "A different material.\nThe same clarity.", action: "Ask about your jewellery", next: "Speak to the team", destination: "branches"},
+  {title: "Gold pledged.\nPossibilities open.", action: "Discuss your pledged gold", next: "Prepare for the conversation", destination: "process"},
+  {title: "A different material.\nThe same clarity.", action: "Ask about your jewellery", next: "Explore your next step", destination: "process"},
 ];
 
 export function ServiceDiscovery() {
@@ -18,7 +18,7 @@ export function ServiceDiscovery() {
   const [preview, setPreview] = useState<number | null>(null);
   const active = preview ?? selected;
   const root = useRef<HTMLElement>(null);
-  useEditorialTransition(root, active);
+  useEditorialTransition(root, active, "service");
   useEffect(() => {
     const select = (event: Event) => {
       const index = services.findIndex(service => service.name === (event as CustomEvent<string>).detail);
@@ -36,7 +36,7 @@ export function ServiceDiscovery() {
 
   return <section ref={root} id="journey" className={s.discovery} aria-labelledby="services-title">
     <div id="services" className={s.discoveryHead}>
-      <h2 id="services-title">Your gold.<br/>Your possibilities.</h2>
+      <h2 id="services-title">What brings<br/>you here?</h2>
       <p>Start with what you need.<br/>We’ll help you understand the next step.</p>
     </div>
     <div className={s.discoveryBody}>

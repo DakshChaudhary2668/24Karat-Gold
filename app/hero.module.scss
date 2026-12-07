@@ -106,3 +106,8 @@
 @media(max-width:700px) and (min-height:741px) {
   .photograph img,.photograph video {object-position:center 45%;}
 }
+
+@media(min-width:1101px) {
+  .content {align-content:center;padding-top:120px;padding-bottom:105px;}
+  .content h1 {font-size:clamp(76px,6.6vw,118px);grid-column:1/7;}
+}

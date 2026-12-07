@@ -218,3 +218,13 @@
 .fieldError:empty {display:none;}
 .form .fieldError:not(:empty) {margin-top:8px;}
 .form [aria-invalid=true] {border-bottom-color:#ffbc9f;}
+
+.filmLead h2 {font:500 clamp(60px,7.8vw,120px)/.93 var(--display);}
+.branches h2 {font-weight:600;}
+.faq h2 {font:500 clamp(50px,6vw,92px)/1.02 var(--display);em{font-style:normal;}}
+.enquiry h2 {font-weight:600;font-size:clamp(46px,5vw,80px);}
+@media(max-width:700px) {
+  .filmLead h2 {font-size:clamp(56px,15vw,80px);}
+  .faq h2 {font-size:clamp(46px,12vw,65px);}
+  .enquiry h2 {font-size:clamp(41px,10.7vw,62px);}
+}
