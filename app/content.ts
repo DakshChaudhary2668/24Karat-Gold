@@ -6,7 +6,7 @@ export const whatsapp = "https://wa.me/918144242424";
 export const address = "H.No. 5-57/6, V V Nagar, Street No. 8, Habsiguda, Hyderabad, Telangana";
 export const directions = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent("24 Karats Gold, " + address);
 export const services = [
-  {id: "sell", name: "Sell Gold", image: "chain", alt: "A gold rope chain coiled in warm directional light", copy: "Understand what your piece is worth before you decide to sell."},
+  {id: "sell", name: "Sell Gold", image: "piece-held", alt: "The engraved bangle from the opening film held in a hand", copy: "Understand what your piece is worth before you decide to sell."},
   {id: "release", name: "Release Pledged Gold", image: "pledge", alt: "Engraved bangles resting on folded ivory silk", copy: "Talk through your pledge, the paperwork and the steps to release your gold."},
   {id: "silver", name: "Silver & Diamond Services", image: "diamond", alt: "A silver ring with a clear, faceted stone", copy: "Ask about the assessment of your silver pieces and diamond jewellery."},
 ];
