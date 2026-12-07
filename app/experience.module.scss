@@ -143,3 +143,92 @@
   .chapter {min-height:0;padding-block:30px;}
   .choices,.serviceGuidance,.selectionStatus,.factors,.factorDetail {display:none;}
 }
+
+// A quieter type rhythm gives the material more room between cinematic moments.
+.discoveryHead h2 {font-weight:600;font-size:clamp(48px,5.8vw,88px);}
+.storyHeading h2 {font:500 clamp(58px,7vw,112px)/.94 var(--display);letter-spacing:-.035em;}
+.chapter h3 {font-size:clamp(36px,3.5vw,56px);font-weight:600;max-width:13ch;}
+.chapter:last-child h3 {font:500 clamp(44px,4.8vw,76px)/1 var(--display);}
+.chapter {min-height:58svh;}
+.storyCanvas {background:#080807;}
+.storyCanvas .exposure img {object-position:70% center;}
+.storyCanvas[data-chapter="1"] .exposure[data-active=true] img {object-position:72% center;}
+.storyCanvas[data-chapter="3"] .exposure[data-active=true] img {object-position:68% 45%;}
+.storyCanvas[data-chapter="5"] .exposure[data-active=true] img {object-position:52% center;}
+.inspectionCamera {position:absolute;inset:0;transition:transform .85s cubic-bezier(.25,.8,.25,1);transform-origin:64% 46%;}
+.storyCanvas[data-chapter="2"] .inspectionCamera {transform:scale(1.08);}
+.storyCanvas[data-chapter="3"] .inspectionCamera {transform:scale(1.35);}
+.storyCanvas[data-close=true] .inspectionCamera {transform:scale(1.65);}
+.storyCanvas[data-chapter="3"][data-close=true] .inspectionCamera {transform:scale(1.85);}
+.inspectionTools {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;}
+.inspectionTools p {font-size:11px;color:#b9af9d;}
+.inspectionTools button {display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;background:#28251e;color:var(--ivory);font-size:12px;}
+.inspectionTools button[aria-pressed=true] {background:var(--champagne);color:var(--ink);}
+.preparation {padding:clamp(60px,8vw,120px) var(--gutter);display:grid;grid-template-columns:5fr 6fr;gap:8vw;background:var(--ink);color:var(--ivory);--focus:var(--light-gold);}
+.preparationImage {position:sticky;top:calc(var(--header-height) + 24px);height:70svh;max-height:750px;img{object-fit:cover;}}
+.preparationContent h2 {font-size:clamp(44px,5vw,78px);font-weight:600;max-width:13ch;}
+.preparationContent > p {margin-top:28px;max-width:43ch;color:#ddd6c8;}
+.preparationContent ol {list-style:none;padding:0;margin:55px 0;display:grid;gap:35px;}
+.preparationContent h3 {font:500 clamp(30px,3vw,42px)/1.05 var(--display);letter-spacing:-.02em;}
+.preparationContent li p {font-size:15px;margin-top:14px;max-width:43ch;color:#ddd6c8;}
+.preparationContent .action {background:var(--ivory);color:var(--ink);}
+.preparationContent .quietLink {margin-top:18px;}
+.breakdownHead h2 {font-weight:600;}
+.factors {grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;margin-bottom:32px;}
+.factors button {width:auto;min-height:60px;font-size:clamp(22px,2.7vw,40px);gap:28px;padding:12px 0;}
+.factorVisual {grid-column:1/8;min-height:340px;background:var(--ink);color:var(--ivory);padding:clamp(25px,3.8vw,60px);display:flex;flex-direction:column;justify-content:space-between;}
+.materialDiagram {min-height:245px;}
+.materialDiagram[hidden] {display:none;}
+.materialDiagram > p {font:500 clamp(27px,2.6vw,40px)/1.12 var(--display);margin-top:36px;letter-spacing:-.01em;}
+.materialWhole {background:#6a6355;padding:22px;color:var(--ivory);font-size:14px;}
+.materialParts {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;>div{padding:24px 16px;background:var(--gold);color:var(--ink);font-size:14px;} >div:last-child{background:#ccc7bc;}}
+.alloy {display:grid;grid-template-columns:1fr 1fr;min-height:115px;gap:6px;span{display:flex;align-items:flex-end;padding:20px;background:var(--gold);color:var(--ink);font-size:14px;}span:last-child{background:#99968c;}}
+.rateBasis {display:grid;grid-template-columns:1fr 1fr;gap:16px;>div{padding:24px 16px;background:#2b2923;}span{display:block;font-size:12px;color:var(--champagne);}strong{display:block;font-size:clamp(18px,2vw,29px);font-weight:400;margin-top:18px;line-height:1.1;}}
+.offerLedger {display:grid;gap:12px;>div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px;background:#2b2923;font-size:14px;} >div:last-child{background:var(--champagne);color:var(--ink);}span:last-child{font-size:11px;}}
+.factorVisual figcaption {font-size:10px;color:#c4bba9;line-height:1.5;margin-top:25px;}
+.factorDetail {grid-column:9/13;}
+.factorDetail h3 {font:600 clamp(28px,2.8vw,42px)/1.08 var(--sans);letter-spacing:-.03em;}
+.evidence h2 {font-weight:600;}
+@media(max-width:1000px) {
+  .factorDetail {grid-column:8/13;}
+  .factors button {gap:14px;}
+  .inspectionTools {align-items:flex-start;}
+  .inspectionTools p {max-width:15ch;}
+}
+@media(max-width:700px) {
+  .discoveryHead h2 {font-size:clamp(44px,11vw,70px);}
+  .storyHeading h2 {font-size:clamp(57px,15vw,85px);}
+  .chapter {min-height:52svh;justify-content:flex-start;padding-block:32px;}
+  .chapter h3 {font-size:clamp(35px,9vw,52px);}
+  .chapter:last-child h3 {font-size:clamp(42px,11vw,62px);}
+  .storyCanvas {height:27svh;min-height:165px;max-height:245px;}
+  .inspectionTools {margin:0;padding:4px var(--gutter) 8px;align-items:center;}
+  .inspectionTools p {max-width:17ch;font-size:10px;}
+  .inspectionTools button {font-size:11px;padding:6px 10px;gap:8px;min-height:40px;}
+  .chapter {scroll-margin-top:calc(27svh + 175px);}
+  .preparation {display:block;padding:50px var(--gutter);}
+  .preparationImage {position:relative;top:auto;height:36svh;margin-bottom:35px;}
+  .preparationContent h2 {font-size:clamp(42px,11vw,65px);}
+  .preparationContent ol {margin-block:35px;}
+  .factors {display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:25px 0;}
+  .factors button {width:100%;font-size:25px;min-height:52px;gap:12px;}
+  .factorVisual {min-height:300px;margin-bottom:30px;padding:24px;}
+  .materialDiagram {min-height:225px;}
+  .materialDiagram > p {font-size:30px;}
+  .materialWhole,.materialParts >div,.alloy span {font-size:12px;padding:18px 12px;}
+  .rateBasis strong {font-size:22px;}
+  .rateBasis >div {padding:18px 12px;}
+  .offerLedger >div {padding:18px 12px;gap:15px;font-size:12px;}
+  .offerLedger span:last-child {font-size:10px;}
+  .factorDetail {min-height:290px;}
+  .factorDetail h3 {font-size:30px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .inspectionCamera {transition:none;}
+  .preparationImage {position:relative;top:auto;}
+  .chapter {min-height:0;}
+}
+@media(scripting:none) {
+  .inspectionTools {display:none;}
+  .factorVisual {display:none;}
+}
